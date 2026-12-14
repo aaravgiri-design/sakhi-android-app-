@@ -1,4 +1,3 @@
-
 name: Build SAKHI Android APK
 
 on:
@@ -21,17 +20,15 @@ jobs:
           distribution: temurin
           java-version: '17'
 
-      - name: Set up Android SDK
-        uses: android-actions/setup-android@v3
-
-      - name: Install Android SDK packages
-        run: sdkmanager "platforms;android-34" "build-tools;34.0.0"
+      - name: Install required Android SDK packages
+        run: sdkmanager --install "platforms;android-34" "build-tools;34.0.0"
 
       - name: Build APK
+        working-directory: sakhi-app-repo (1)/sakhi-app-repo
         run: bash ./gradlew --no-daemon --max-workers=1 assembleDebug
 
       - name: Upload APK
         uses: actions/upload-artifact@v4
         with:
           name: SAKHI-debug-APK
-          path: app/build/outputs/apk/debug/app-debug.apk
+          path: sakhi-app-repo (1)/sakhi-app-repo/app/build/outputs/apk/debug/app-debug.apk
