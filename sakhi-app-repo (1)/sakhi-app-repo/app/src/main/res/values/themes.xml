@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Compose draws the UI; this theme only provides the window background and
+         edge-to-edge system bars before the first frame. -->
+    <style name="Theme.Sakhi" parent="@android:style/Theme.Material.NoActionBar">
+        <item name="android:windowBackground">@color/sakhi_background</item>
+        <item name="android:statusBarColor">@android:color/transparent</item>
+        <item name="android:navigationBarColor">@android:color/transparent</item>
+        <item name="android:windowLightStatusBar">false</item>
+    </style>
+</resources>
